@@ -1702,6 +1702,20 @@ a {
 .price-card li svg {
   color: var(--teal);
 }
+.price-card li.feature-with-desc {
+  align-items: flex-start;
+}
+.price-card li.feature-with-desc svg {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+.price-card li.feature-with-desc small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: #6b7f87;
+}
 .pricing-note {
   text-align: center;
   margin-top: 22px;

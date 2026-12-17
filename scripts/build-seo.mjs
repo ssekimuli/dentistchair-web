@@ -94,7 +94,7 @@ ${styleTags.join("\n")}
 <body>
 <header class="seo-header"><div class="container seo-bar"><a class="seo-brand" href="/">DentiChair</a><a class="button button-primary" href="/#/contact">Request trial</a></div></header>
 <main>${body}</main>
-<footer class="seo-footer"><div class="container">DentiChair · <a href="/">Home</a> · <a href="/#/contact">Request a 2-month trial</a> · <a href="mailto:info@dentichair.com">info@dentichair.com</a></div></footer>
+<footer class="seo-footer"><div class="container">DentiChair · <a href="/">Home</a> · <a href="/#/contact">Request a 1-month trial</a> · <a href="mailto:info@dentichair.com">info@dentichair.com</a></div></footer>
 </body>
 </html>
 `;
@@ -122,8 +122,8 @@ const featureCards = () =>
     .join("");
 
 const ctaBlock = () => `<section class="seo-section"><div class="container"><div class="seo-cta">
-<h2>Request your 2-month trial</h2>
-<p>Try every DentiChair feature free for two months, then continue with a plan priced for your clinic.</p>
+<h2>Request your 1-month trial</h2>
+<p>Try every DentiChair feature free for one month, then continue with a plan priced for your clinic.</p>
 <a class="button button-light" href="/#/contact">Request my trial</a>
 </div></div></section>`;
 
@@ -153,7 +153,7 @@ for (const kw of keywords) {
     .join("");
 
   const hubTitle = `${kw.title} for African Dental Clinics | DentiChair`;
-  const hubDesc = `${kw.title} for dental clinics across Africa. Choose your country and request a free two-month trial of DentiChair.`;
+  const hubDesc = `${kw.title} for dental clinics across Africa. Choose your country and request a free one-month trial of DentiChair.`;
   writePage(
     kwPath,
     layout({
@@ -195,7 +195,7 @@ ${ctaBlock()}`,
     urls.push(urlPath);
 
     const title = `${kw.title} in ${c.name} | DentiChair`;
-    const description = `${kw.title} for dental clinics in ${c.name}. Patients, appointments, charting, billing and labs in one app. Request a free two-month trial.`;
+    const description = `${kw.title} for dental clinics in ${c.name}. Patients, appointments, charting, billing and labs in one app. Request a free one-month trial.`;
 
     const otherKeywords = keywords
       .filter((other) => other.slug !== kw.slug)
@@ -239,8 +239,8 @@ ${breadcrumbs([
 <h1>${esc(kw.title)} in ${esc(c.name)}</h1>
 <p>${esc(kw.intro)}</p>
 <p>${esc(REGION_LEAD[c.region])} ${esc(SYNC_LINE)}</p>
-<p>Dental clinics in ${esc(c.name)} can request a free two-month trial to see how DentiChair fits their workflows.</p>
-<p><a class="button button-primary" href="/#/contact">Request your 2-month trial</a></p>
+<p>Dental clinics in ${esc(c.name)} can request a free one-month trial to see how DentiChair fits their workflows.</p>
+<p><a class="button button-primary" href="/#/contact">Request your 1-month trial</a></p>
 </div></section>
 <section class="seo-section"><div class="container"><h2>Everything in one app for your ${esc(c.name)} clinic</h2>
 <div class="seo-grid">${featureCards()}</div></div></section>

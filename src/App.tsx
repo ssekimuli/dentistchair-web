@@ -299,7 +299,7 @@ function Hero({ navigate }: { navigate: (page: Page) => void }) {
         </p>
         <div className="hero-actions">
           <Button onClick={() => navigate("contact")}>
-            Start your 2-month free trial <Icon name="arrow" size={17} />
+            Start your 1-month free trial <Icon name="arrow" size={17} />
           </Button>
           <Button
             variant="secondary"
@@ -668,13 +668,17 @@ const plans = [
     sub: "Everything your dental practice needs in one simple plan.",
     popular: true,
     features: [
-      "Two-month free trial",
+      "One-month free trial",
       "Patient self-booking & registration",
       "Social media appointment inbox",
       "Email & in-app reminders",
       "HMIS-ready clinical records",
       "X-rays, scans & diagnostic images",
       "Invoices & payments",
+      {
+        title: "Payment plans for long treatments",
+        desc: "Agree a schedule of instalments with each patient for multi-visit treatment, and see what is paid and what is still owed at a glance.",
+      },
       "Lab requests, results & case tracking",
       "Reports & analytics",
       "Excel and system data migration",
@@ -696,7 +700,7 @@ function PricingCards({
         <span>
           <Icon name="check" size={14} />
         </span>
-        Two months free, then a plan priced for your clinic
+        One month free, then a plan priced for your clinic
       </div>
       <div className="pricing-grid pricing-grid-single">
         {plans.map((plan) => (
@@ -708,17 +712,27 @@ function PricingCards({
               variant={plan.popular ? "primary" : "secondary"}
               onClick={() => navigate("contact")}
             >
-              Start 2 months free <Icon name="arrow" size={16} />
+              Start 1 month free <Icon name="arrow" size={16} />
             </Button>
             <div className="plan-divider" />
             <small className="included">WHAT’S INCLUDED</small>
             <ul>
-              {plan.features.map((f) => (
-                <li key={f}>
-                  <Icon name="check" size={15} />
-                  {f}
-                </li>
-              ))}
+              {plan.features.map((f) =>
+                typeof f === "string" ? (
+                  <li key={f}>
+                    <Icon name="check" size={15} />
+                    {f}
+                  </li>
+                ) : (
+                  <li key={f.title} className="feature-with-desc">
+                    <Icon name="check" size={15} />
+                    <div>
+                      {f.title}
+                      <small>{f.desc}</small>
+                    </div>
+                  </li>
+                ),
+              )}
             </ul>
           </article>
         ))}
@@ -761,8 +775,8 @@ const faqs = [
     "DentiChair uses encryption in transit and at rest, role-based permissions, audit logs and regular backups. We support data-protection requirements across the regions we serve.",
   ],
   [
-    "What happens after the two-month trial?",
-    "After your full two-month free trial, your clinic continues on a plan priced for your practice. There are no setup fees, no lock-in contract and no surprise charges.",
+    "What happens after the one-month trial?",
+    "After your full one-month free trial, your clinic continues on a plan priced for your practice. There are no setup fees, no lock-in contract and no surprise charges.",
   ],
 ];
 
@@ -807,11 +821,11 @@ function CTA({ navigate }: { navigate: (page: Page) => void }) {
             <h2>Make every chair count.</h2>
             <p>
               Join modern dental teams replacing busywork with better care. Try every DentiChair
-              feature free for two months, then continue with a plan priced for your clinic.
+              feature free for one month, then continue with a plan priced for your clinic.
             </p>
             <div>
               <Button variant="light" onClick={() => navigate("contact")}>
-                Request your 2-month trial <Icon name="arrow" size={16} />
+                Request your 1-month trial <Icon name="arrow" size={16} />
               </Button>
               <button className="text-button">Or start free today</button>
             </div>
@@ -991,7 +1005,7 @@ function HomePage({ navigate }: { navigate: (page: Page) => void }) {
           <SectionTitle
             eyebrow="SIMPLE, TRANSPARENT PRICING"
             title="Every feature. One plan for your clinic."
-            copy="Use DentiChair Desktop free for two full months, then keep your complete practice system on a plan priced for your clinic."
+            copy="Use DentiChair Desktop free for one full month, then keep your complete practice system on a plan priced for your clinic."
           />
           <PricingCards navigate={navigate} />
         </div>
@@ -1156,7 +1170,7 @@ function PricingPage({ navigate }: { navigate: (page: Page) => void }) {
     <>
       <PageHero
         eyebrow="PRICING WITHOUT SURPRISES"
-        title="Two months free. Then a plan priced for your clinic."
+        title="One month free. Then a plan priced for your clinic."
         copy="One complete plan with every DentiChair feature. No setup fee, no hidden extras and no long-term contract."
       />
       <section className="section pricing-page-section">
@@ -1167,7 +1181,7 @@ function PricingPage({ navigate }: { navigate: (page: Page) => void }) {
               <Icon name="shield" size={28} />
             </span>
             <div>
-              <strong>Two months, entirely on us.</strong>
+              <strong>One month, entirely on us.</strong>
               <p>
                 Get expert onboarding, move every record from Excel or your current system and let
                 your whole team experience DentiChair. No data loss, no credit card and no
@@ -1269,6 +1283,20 @@ function AboutPage({ navigate }: { navigate: (page: Page) => void }) {
   );
 }
 
+const countries = [
+  "Uganda",
+  "Kenya",
+  "Tanzania",
+  "Rwanda",
+  "South Sudan",
+  "Burundi",
+  "Ethiopia",
+  "Ghana",
+  "Nigeria",
+  "South Africa",
+  "Other",
+];
+
 function TrialRequestForm() {
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<WaitingListResult | null>(null);
@@ -1284,6 +1312,7 @@ function TrialRequestForm() {
     const res = await joinWaitingList({
       client_email: value("client_email"),
       phone: value("phone"),
+      country: value("country"),
       location: value("location") || undefined,
       branch: value("branch") || undefined,
     });
@@ -1308,7 +1337,7 @@ function TrialRequestForm() {
 
   return (
     <form onSubmit={submit} noValidate>
-      <h2>Request your 2-month trial</h2>
+      <h2>Request your 1-month trial</h2>
       <p>Tell us where you are and we’ll contact you to set up your trial.</p>
       <label>
         Email address
@@ -1319,6 +1348,20 @@ function TrialRequestForm() {
         Phone number
         <input required type="tel" name="phone" placeholder="+256 712 345 678" />
         {errorFor("phone") && <small role="alert">{errorFor("phone")}</small>}
+      </label>
+      <label>
+        Country
+        <select required name="country" defaultValue="">
+          <option value="" disabled>
+            Select your country
+          </option>
+          {countries.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+        {errorFor("country") && <small role="alert">{errorFor("country")}</small>}
       </label>
       <div className="form-row">
         <label>
@@ -1349,15 +1392,15 @@ function ContactPage() {
     <section className="contact-page">
       <div className="container contact-grid">
         <div className="contact-copy">
-          <Badge>2-MONTH FREE TRIAL</Badge>
-          <h1>Try DentiChair free for two months.</h1>
+          <Badge>1-MONTH FREE TRIAL</Badge>
+          <h1>Try DentiChair free for one month.</h1>
           <p>
             Request your trial and we’ll help you set up DentiChair for your clinic. Every feature
             is included, with no setup fees and no lock-in contract.
           </p>
           <div className="demo-points">
             {[
-              ["calendar", "Two months with every feature included"],
+              ["calendar", "One month with every feature included"],
               ["users", "Tailored to your practice and team"],
               ["desktop", "No pressure. Just helpful answers."],
             ].map(([icon, text]) => (

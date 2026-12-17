@@ -5,6 +5,7 @@ export const WAITING_LIST_URL = "https://onboarddental.poslycloud.com/api/waitin
 export type WaitingListPayload = {
   client_email: string;
   phone: string;
+  country: string;
   location?: string;
   branch?: string;
 };
